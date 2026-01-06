@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - LifeFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- COPY OF CORE STYLES FROM HOME PAGE --- */
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d62828;
+            --secondary: #1d3557;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- HEADER (Identical) --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-menu { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { font-weight: 500; color: var(--secondary); position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary); transition: var(--transition); }
+        .nav-link:hover::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--secondary); }
+        
+        .btn-main {
+            display: inline-block; background: var(--primary); color: white; padding: 0.8rem 2rem;
+            border-radius: 50px; font-weight: 600; border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4); transition: var(--transition);
+        }
+        .btn-main:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* --- PAGE SPECIFIC HERO --- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--secondary), #457b9d);
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .page-hero h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+        .page-hero p { opacity: 0.8; font-size: 1.1rem; }
+
+        /* --- CONTACT CONTAINER --- */
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Info takes 1 part, Form takes 1.5 parts */
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        /* Left Side: Contact Info */
+        .contact-info-card {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 2rem; }
+        .info-item i { font-size: 1.5rem; color: var(--primary); background: rgba(255,255,255,0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .info-item h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .info-item p { opacity: 0.8; font-size: 0.95rem; }
+
+        /* Right Side: Form */
+        .contact-form-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--secondary); font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 15px; border: 2px solid #e9ecef;
+            border-radius: 8px; font-size: 1rem; transition: var(--transition); background: #f8f9fa;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: white; outline: none; }
+
+        /* Map Section */
+        .map-section { width: 100%; height: 400px; margin-bottom: -4rem; /* overlaps footer slightly */ position: relative; z-index: 10; }
+        iframe { width: 100%; height: 100%; border: none; filter: grayscale(20%); }
+
+        /* --- FOOTER (Identical) --- */
+        footer { background-color: var(--secondary); color: white; padding-top: 6rem; /* Added extra padding for map overlap */ }
+        .footer-content {
+            max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; padding-bottom: 3rem;
+        }
+        .footer-col h3 { font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 10px; }
+        .footer-col h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 3px; background: var(--primary); }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 1rem; }
+        .social-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition); }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-bottom { background: rgba(0,0,0,0.2); text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+
+        /* --- MODAL (Identical) --- */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-box { background: white; padding: 2.5rem; border-radius: 15px; width: 90%; max-width: 400px; position: relative; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 70px; left: -100%; width: 100%; background: white; flex-direction: column; padding: 2rem 0; box-shadow: var(--shadow); transition: 0.4s ease; }
+            .nav-menu.active { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> LifeFlow
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#donate" class="nav-link">Donate</a></li>
+                <li><a href="index.html#about" class="nav-link">Process</a></li>
+                <li><a href="contact.html" class="nav-link" style="color: var(--primary);">Contact</a></li>
+                <li><button onclick="openLogin()" class="btn-main" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Sign In</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div>
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Here's how you can reach us.</p>
+        </div>
+    </section>
+
+    <div class="contact-wrapper">
+        <div class="contact-info-card">
+            <div>
+                <h2 style="margin-bottom: 2rem;">Get In Touch</h2>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Visit Us</h4>
+                        <p>123 Health Avenue, Medical District<br>Mumbai, Maharashtra 400001</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+91 800-123-4567<br>+91 987-654-3210</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>help@lifeflow.com<br>support@lifeflow.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <h2 style="color: var(--secondary); margin-bottom: 1.5rem;">Send a Message</h2>
+            <form onsubmit="submitContact(event)">
+                <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="How can we help?" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-main" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.792589578631!2d72.87765631490258!3d19.07609055702221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1625567891234!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>LifeFlow</h3>
+                <p>Connecting donors with those in need. We are a non-profit organization dedicated to making blood donation accessible to everyone.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#donate">Donate Blood</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Health Ave, Mumbai</li>
+                    <li><i class="fa-solid fa-phone"></i> +91 800-123-4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> help@lifeflow.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <div style="margin-top: 10px; display: flex;">
+                    <input type="email" placeholder="Email" style="padding: 10px; border: none; border-radius: 5px 0 0 5px; width: 70%;">
+                    <button style="background: var(--primary); border: none; color: white; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LifeFlow Blood Donation. Designed with <i class="fa-solid fa-heart" style="color: var(--primary);"></i></p>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-box">
+            <span style="position:absolute; right:20px; top:15px; cursor:pointer; font-size:1.5rem;" onclick="closeLogin()">&times;</span>
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <h2>Welcome Back</h2>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button class="btn-main" style="width: 100%;">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Modal Functions
+        function openLogin() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('loginModal')) {
+                closeLogin();
+            }
+        }
+
+        // Contact Form Logic
+        function submitContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Sending...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert("Message Sent! We will get back to you within 24 hours.");
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

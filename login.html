@@ -1,0 +1,398 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - LifeFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d62828;
+            --secondary: #1d3557;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-menu { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { font-weight: 500; color: var(--secondary); position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary); transition: var(--transition); }
+        .nav-link:hover::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--secondary); }
+        
+        /* --- AUTH PAGE CONTAINER --- */
+        .auth-container {
+            flex: 1; /* Pushes footer down */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem; /* Added more padding top/bottom */
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .auth-box {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            min-height: 550px;
+        }
+
+        /* LEFT SIDE: FORMS */
+        .form-side {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header { margin-bottom: 2rem; }
+        .form-header h2 { color: var(--secondary); font-size: 2rem; margin-bottom: 0.5rem; }
+        .form-header p { color: var(--gray); font-size: 0.95rem; }
+
+        .auth-form .input-group { margin-bottom: 1.2rem; }
+        .auth-form label { display: block; margin-bottom: 0.5rem; color: var(--secondary); font-weight: 600; font-size: 0.9rem; }
+        
+        .auth-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .auth-form input:focus { border-color: var(--primary); outline: none; background: #fff; }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        .toggle-text { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray); }
+        .toggle-link { color: var(--primary); font-weight: 600; cursor: pointer; margin-left: 5px; }
+        .toggle-link:hover { text-decoration: underline; }
+
+        /* RIGHT SIDE: IMAGE */
+        .img-side {
+            flex: 1;
+            background: linear-gradient(rgba(29, 53, 87, 0.8), rgba(230, 57, 70, 0.8)),
+                        url('https://images.unsplash.com/photo-1615461066159-fea0960485d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem;
+            color: white;
+        }
+
+        .img-content h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .img-content p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* Animation Classes */
+        .form-section { animation: fadeIn 0.5s ease-in-out; }
+        .hidden { display: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- FOOTER STYLES (MATCHING INDEX) --- */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding-top: 4rem;
+            margin-top: auto; /* Ensures footer stays at bottom if content is short */
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 1rem; }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .img-side { display: none; } /* Hide image on mobile */
+            .form-side { padding: 2rem; }
+            .navbar { flex-wrap: wrap; }
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 70px; left: -100%; width: 100%; background: white; flex-direction: column; padding: 2rem 0; box-shadow: var(--shadow); transition: 0.4s ease; z-index: 999; }
+            .nav-menu.active { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> LifeFlow
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#donate" class="nav-link">Donate</a></li>
+                <li><a href="process.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            
+            <div class="form-side">
+                
+                <div id="loginSection" class="form-section">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please login to your account to continue.</p>
+                    </div>
+                    <form class="auth-form" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Enter your password" required>
+                        </div>
+                        <div style="text-align: right; margin-bottom: 1rem;">
+                            <a href="#" style="font-size: 0.85rem; color: var(--gray);">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-submit">Sign In</button>
+                    </form>
+                    <div class="toggle-text">
+                        Don't have an account? <span class="toggle-link" onclick="switchForm('signup')">Create Account</span>
+                    </div>
+                </div>
+
+                <div id="signupSection" class="form-section hidden">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Join the community and save lives.</p>
+                    </div>
+                    <form class="auth-form" onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Confirm Password</label>
+                            <input type="password" placeholder="Confirm password" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Create Account</button>
+                    </form>
+                    <div class="toggle-text">
+                        Already have an account? <span class="toggle-link" onclick="switchForm('login')">Sign In</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="img-side">
+                <div class="img-content">
+                    <h3>One Act of Kindness</h3>
+                    <p>Your blood donation is the most precious gift you can give to another human being.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>LifeFlow</h3>
+                <p>Connecting donors with those in need. We are a non-profit organization dedicated to making blood donation accessible to everyone.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="index.html#donate">Donate Blood</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Health Street, City</li>
+                    <li><i class="fa-solid fa-phone"></i> +91 800-123-4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> help@lifeflow.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on blood donation camps.</p>
+                <div style="margin-top: 10px; display: flex;">
+                    <input type="email" placeholder="Email" style="padding: 10px; border: none; border-radius: 5px 0 0 5px; width: 70%;">
+                    <button style="background: var(--primary); border: none; color: white; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LifeFlow Blood Donation. Designed with <i class="fa-solid fa-heart" style="color: var(--primary);"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Toggle Login / Signup Forms
+        function switchForm(type) {
+            const loginForm = document.getElementById('loginSection');
+            const signupForm = document.getElementById('signupSection');
+
+            if (type === 'signup') {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        // Simulate Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const original = btn.innerText;
+            btn.innerText = "Verifying...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Login Successful! Redirecting...");
+                window.location.href = "index.html";
+            }, 1500);
+        }
+
+        // Simulate Signup
+        function handleSignup(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const original = btn.innerText;
+            btn.innerText = "Creating Account...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Account Created Successfully! Please Sign In.");
+                switchForm('login');
+                e.target.reset();
+                btn.innerText = original;
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

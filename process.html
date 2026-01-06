@@ -1,0 +1,640 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFlow - The Donation Process</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET (SAME AS HOME) --- */
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d62828;
+            --secondary: #1d3557;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+            animation-play-state: paused;
+        }
+
+        .animate-on-scroll.active {
+            animation-play-state: running;
+        }
+
+        /* --- HEADER (SAME AS HOME) --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            transition: var(--transition);
+        }
+
+        .btn-main:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* --- HERO (PROCESS SPECIFIC) --- */
+        .page-hero {
+            height: 50vh;
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.9), rgba(230, 57, 70, 0.8)), 
+                        url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline-section {
+            max-width: 1000px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .timeline-section::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #e9ecef;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            z-index: -1;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container.left { left: 0; }
+        .timeline-container.right { left: 50%; }
+
+        .icon-box {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            right: -25px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
+        }
+
+        .timeline-container.right .icon-box { left: -25px; }
+
+        .content {
+            padding: 2rem;
+            background-color: white;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .content h2 { color: var(--secondary); margin-bottom: 10px; }
+        .content p { color: var(--gray); line-height: 1.6; }
+
+        /* --- PRE-REQUISITES CARDS --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- FAQ ACCORDION --- */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover { background-color: #f8f9fa; }
+        .faq-question i { transition: transform 0.3s ease; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-item.active .faq-question { color: var(--primary); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.5rem;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 1.5rem;
+            max-height: 200px; /* Approximate height */
+        }
+
+        /* --- FOOTER (SAME AS HOME) --- */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 1rem; }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- LOGIN MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: fadeInUp 0.4s;
+        }
+        .input-group { margin-bottom: 1rem; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .input-group input { width: 100%; padding: 10px; border: 2px solid #e9ecef; border-radius: 5px; }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: var(--shadow);
+                transition: 0.4s ease;
+            }
+            .nav-menu.active { left: 0; }
+            .page-hero h1 { font-size: 2.5rem; }
+
+            /* Timeline Mobile Fix */
+            .timeline-section::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container.right { left: 0%; }
+            .icon-box { left: 6px; right: auto; }
+            .timeline-container.left .icon-box { left: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> LifeFlow
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#donate" class="nav-link">Donate</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="#" class="nav-link active">Process</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><button onclick="openLogin()" class="btn-main" style="padding: 0.5rem 1.5rem;">Sign In</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero animate-on-scroll">
+        <div>
+            <h1>How It Works</h1>
+            <p>A simple 4-step journey to saving a life.</p>
+        </div>
+    </section>
+
+    <section class="section-header animate-on-scroll">
+        <h2>Before You Donate</h2>
+        <p style="color: var(--gray);">Ensure you meet the basic requirements</p>
+    </section>
+
+    <div class="info-grid animate-on-scroll">
+        <div class="info-card">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Weight</h3>
+            <p>You must weigh at least 50 kg (110 lbs) to donate safely.</p>
+        </div>
+        <div class="info-card">
+            <i class="fa-solid fa-cake-candles"></i>
+            <h3>Age</h3>
+            <p>You must be between 18 and 65 years old.</p>
+        </div>
+        <div class="info-card">
+            <i class="fa-solid fa-notes-medical"></i>
+            <h3>Health</h3>
+            <p>You must be in good general health and not suffering from cold or flu.</p>
+        </div>
+    </div>
+
+    <div class="timeline-section">
+        <div class="timeline-container left animate-on-scroll">
+            <div class="icon-box">1</div>
+            <div class="content">
+                <h2>Registration</h2>
+                <p>Upon arrival, you'll complete a brief donor registration form. This includes your basic details and a confidential medical history questionnaire to ensure donation is safe for you and the recipient.</p>
+            </div>
+        </div>
+
+        <div class="timeline-container right animate-on-scroll">
+            <div class="icon-box">2</div>
+            <div class="content">
+                <h2>Health Screening</h2>
+                <p>A trained staff member will check your hemoglobin levels, blood pressure, pulse, and temperature. They will review your medical history to confirm eligibility.</p>
+            </div>
+        </div>
+
+        <div class="timeline-container left animate-on-scroll">
+            <div class="icon-box">3</div>
+            <div class="content">
+                <h2>The Donation</h2>
+                <p>You will be seated comfortably. The actual donation process only takes 8-10 minutes to draw one unit (approx 450ml) of blood. We use new, sterile needles for every donor.</p>
+            </div>
+        </div>
+
+        <div class="timeline-container right animate-on-scroll">
+            <div class="icon-box">4</div>
+            <div class="content">
+                <h2>Refreshment & Recovery</h2>
+                <p>After donating, you'll rest for 10-15 minutes and enjoy some juice and snacks to replenish your energy. Then, you are ready to resume your day as a hero!</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-header animate-on-scroll">
+        <h2>Common Questions</h2>
+        <p style="color: var(--gray);">Everything you need to know</p>
+    </section>
+
+    <div class="faq-section animate-on-scroll">
+        <div class="faq-item">
+            <div class="faq-question">
+                Does it hurt?
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                You might feel a slight pinch when the needle is inserted, but the actual donation process is painless. Most donors compare it to a quick blood test.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                How long does it take?
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                The entire process, from registration to refreshments, takes about 45 minutes to 1 hour. The actual blood draw only takes about 10 minutes.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                How often can I donate?
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Men can donate every 3 months, and women can donate every 4 months. This ensures your body has enough time to replenish iron levels.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                Can I donate if I have a tattoo?
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Yes, but you usually need to wait 6 to 12 months after getting a tattoo or body piercing, depending on local health regulations, to ensure there are no infections.
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 5rem;" class="animate-on-scroll">
+        <h2>Ready to Save a Life?</h2>
+        <br>
+        <a href="index.html#donate" class="btn-main">Register Now</a>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-box">
+            <span style="position:absolute; right:20px; top:15px; cursor:pointer; font-size:1.5rem;" onclick="closeLogin()">&times;</span>
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <h2 style="color: var(--secondary);">Welcome Back</h2>
+            </div>
+            <form>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button class="btn-main" style="width: 100%; border-radius: 8px;">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>LifeFlow</h3>
+                <p>Connecting donors with those in need. We are a non-profit organization dedicated to making blood donation accessible to everyone.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Process</a></li>
+                    <li><a href="index.html#donate">Donate Blood</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Health Street, City</li>
+                    <li><i class="fa-solid fa-phone"></i> +91 800-123-4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> help@lifeflow.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on blood donation camps.</p>
+                <div style="margin-top: 10px; display: flex;">
+                    <input type="email" placeholder="Email" style="padding: 10px; border: none; border-radius: 5px 0 0 5px; width: 70%;">
+                    <button style="background: var(--primary); border: none; color: white; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LifeFlow Blood Donation. Designed with <i class="fa-solid fa-heart" style="color: var(--primary);"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Modal Functions
+        function openLogin() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('loginModal')) {
+                closeLogin();
+            }
+        }
+
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) otherItem.classList.remove('active');
+                });
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
